@@ -1,0 +1,13 @@
+{
+	"name": "scrobbler",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@11.9.0",
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build"
+	},
+	"dependencies": {
+		"astro": "^7.4.13"
+	}
+}

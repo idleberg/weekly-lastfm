@@ -1,0 +1,53 @@
+name: Weekly scrobble
+
+on:
+  schedule:
+  - cron: '59 23 * * 0'
+    timezone: Europe/Vienna
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Print the post instead of publishing it (also skips the page)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: scrobble
+        uses: idleberg/social-scrobble@v1
+        with:
+          lastfm-api-key: ${{ secrets.LASTFM_API_KEY }}
+          lastfm-user: ${{ vars.LASTFM_USER }}
+          mastodon-instance: ${{ vars.MASTODON_INSTANCE }}
+          mastodon-token: ${{ secrets.MASTODON_TOKEN }}
+          bluesky-handle: ${{ vars.BLUESKY_HANDLE }}
+          bluesky-app-password: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          dry-run: ${{ inputs.dry-run || false }}
+
+      # Publish even if one platform failed, as long as there is a post
+      - if: ${{ !cancelled() && steps.scrobble.outputs.message != '' && !inputs.dry-run }}
+        uses: withastro/action@v6
+        env:
+          MESSAGE: ${{ steps.scrobble.outputs.message }}
+          MASTODON_LINK: ${{ steps.scrobble.outputs.mastodon_link }}
+          BLUESKY_LINK: ${{ steps.scrobble.outputs.bluesky_link }}
+
+      - id: deploy
+        if: ${{ !cancelled() && steps.scrobble.outputs.message != '' && !inputs.dry-run }}
+        uses: actions/deploy-pages@v5

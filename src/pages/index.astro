@@ -1,13 +1,15 @@
 ---
 // Set by the weekly workflow from the social-scrobble outputs
 const { MESSAGE = '', MASTODON_LINK, BLUESKY_LINK } = process.env;
+// Set by GitHub Actions, so forks get their own name
+const { GITHUB_REPOSITORY_OWNER = 'idleberg' } = process.env;
 ---
 
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>idleberg's weekly top 5 last.fm artists</title>
+		<title>{GITHUB_REPOSITORY_OWNER}'s weekly top 5 last.fm artists</title>
 	</head>
 	<body>
 		<main>

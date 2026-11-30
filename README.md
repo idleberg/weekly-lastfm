@@ -21,8 +21,6 @@ It runs on GitHub Actions with [social-scrobble](https://github.com/idleberg/soc
 
    Only on one network? Leave out the other network's secret and variable, and the workflow will skip it.
 
-4. Change the page title in [src/pages/index.astro](src/pages/index.astro) to your own name.
-
 ## Try it out
 
 Open **Actions → Weekly scrobble → Run workflow**. Dry-run is on by default, so the post is only printed to the log. Once it looks right, run it again with dry-run off to post for real and publish the page.

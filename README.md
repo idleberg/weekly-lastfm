@@ -1,11 +1,26 @@
-# weekly-scrobbler
+Header
+======
 
-Posts my weekly top Last.fm artists with [social-scrobble](https://github.com/idleberg/social-scrobble) and publishes the latest post to GitHub Pages.
+_Look,_ code blocks are formatted _too!_
 
-## Setup
+```js
+function identity(x) {
+  return x;
+}
+```
 
-1. Settings → Pages → Source: GitHub Actions
-2. Secrets: `LASTFM_API_KEY`, `MASTODON_TOKEN`, `BLUESKY_APP_PASSWORD`
-3. Variables: `LASTFM_USER`, `MASTODON_INSTANCE`, `BLUESKY_HANDLE`
+| Pilot    | Airport | Hours |
+| -------- | :-----: | ----: |
+| John Doe |   SKG   |  1338 |
+| Jane Roe |   JFK   |   314 |
 
-The page is rebuilt only by the weekly workflow (or a manual run with dry-run off).
+---
+
+- List
+- with a [link] (/to/somewhere)
+- and [another one]
+
+  [another one]: https://example.com "Example title"
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Curabitur consectetur maximus risus, sed maximus tellus tincidunt et.

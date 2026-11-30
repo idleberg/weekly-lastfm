@@ -27,7 +27,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - id: scrobble
         uses: idleberg/social-scrobble@v1
@@ -42,7 +42,7 @@ jobs:
 
       # Publish even if one platform failed, as long as there is a post
       - if: ${{ !cancelled() && steps.scrobble.outputs.message != '' && !inputs.dry-run }}
-        uses: withastro/action@v6
+        uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
         env:
           MESSAGE: ${{ steps.scrobble.outputs.message }}
           MASTODON_LINK: ${{ steps.scrobble.outputs.mastodon_link }}
@@ -50,4 +50,4 @@ jobs:
 
       - id: deploy
         if: ${{ !cancelled() && steps.scrobble.outputs.message != '' && !inputs.dry-run }}
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

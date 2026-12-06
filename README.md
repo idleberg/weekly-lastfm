@@ -1,5 +1,8 @@
 # weekly-scrobbler
 
+> [!IMPORTANT]
+> You need [Last.fm Pro](https://www.last.fm/pro). Since 1 December 2026, a Last.fm API key only works if your Last.fm account has an active Pro subscription. Without it, the weekly run fails with “Pro Required”. See the [Last.fm announcement](https://support.last.fm/t/api-keys-will-require-pro-from-1st-december/121030).
+
 Share what you've been listening to. Every Sunday night, this repo posts your top Last.fm artists of the week to Mastodon and Bluesky, then publishes the post on a small GitHub Pages site.
 
 It runs on GitHub Actions with [social-scrobble](https://github.com/idleberg/social-scrobble). There's no server to run and nothing to install.
